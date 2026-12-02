@@ -61,7 +61,7 @@ export const Home: FunctionalComponent<HomeProps> = () => {
               </svg>
             </button>
             <div className={styles.image}>
-              <img src="/test.jpeg" alt="Christmas Menu" />
+              <img src="/Christmas(1).jpeg" alt="Christmas Menu" />
             </div>
           </div>
         </div>

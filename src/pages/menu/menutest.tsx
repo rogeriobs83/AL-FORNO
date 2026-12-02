@@ -9,8 +9,8 @@ interface MenutestProps {
 export const Menu: FunctionalComponent<MenutestProps> = () => {
   return (
     <div className={Styles.container}>
-      <div className="image">
-        <img src="/CHRISTMAS MENU.png" alt="Menu Image" />
+      <div className={Styles.image}>
+        <iframe src="/CHRISTMAS MENU.pdf"></iframe>
       </div>
     </div>
   );

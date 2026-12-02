@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Aclonica&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Pinyon+Script&family=Playwrite+US+Modern:wght@100..400&display=swap');
+
+.page {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 2rem 0;
+  box-sizing: border-box;
+  background-image: url('/natali.webp');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  animation: fadeIn 1s ease-in-out;
+
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+.menu {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 100vh;
+  padding: 6rem 12rem;
+  box-sizing: border-box;
+  color: #d5ae78;
+  text-align: center;
+  background-color: #7d1114;
+  position: relative;
+  animation: borderglow 2s infinite;
+}
+
+@keyframes glow {
+  0% {
+    text-shadow: 0 0 5px #d5ae78;
+  }
+
+  50% {
+    text-shadow:
+      0 0 10px #d5ae78,
+      0 0 20px #d5ae78;
+  }
+
+  100% {
+    text-shadow: 0 0 5px #d5ae78;
+  }
+}
+
+.title {
+  animation: glow 2s infinite;
+}
+
+@keyframes borderglow {
+  0% {
+    border: 2px solid linear-gradient(45deg, #E0BA85, #fff);
+  }
+  50% {
+    border: 2px solid linear-gradient(45deg, #E0BA85, #fff);
+    border: 2px solid linear-gradient(45deg, #E0BA85, #fff);
+  }
+  100% {
+    border: 2px solid linear-gradient(45deg, #E0BA85, #fff);
+  }
+}
+  
+
+.menu::after {
+  content: "";
+  width: 90%;
+  height: 90%;
+  margin: auto;
+  position: absolute;
+  inset: 0;
+  border: 2px solid #E0BA85;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+
+.header {
+  margin-bottom: 2rem;
+}
+
+.title {
+  width: fit-content;
+  margin: 0 0 1rem;
+  color: #d5ae78;
+  font-family: Garamond, Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+
+  #christmas-menu-title {
+    font-size: 30rem;
+  }
+}
+
+
+.title::after {
+  content: "";
+  width: 70%;
+  height: 2px;
+  display: inline-block;
+  text-decoration: underline;
+  background: #d5ae78;
+  inset: 0;
+  position: absolute;
+  top: calc(100% - 0.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.title {
+  display: inline-block;
+  font-family: 'Pinyon Script', cursive;
+  text-align: center;
+  font-size: clamp(2.5rem, 7vw, 40.25rem);
+
+}
+
+.price {
+  margin: 0;
+  color: #d5ae78;
+  font-family: Arial, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+ .nobold{
+  font-size: 0.9em;
+  text-decoration: none !important;
+}
+.bold {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.sections {
+  display: grid;
+  gap: 1.8rem;
+}
+
+.sectionTitle {
+  margin: 0 0 0.9rem;
+  color: #d5ae78;
+  font-family: Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+.items {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  color: #d5ae78;
+  font-family: Calibri, Arial, sans-serif;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.item strong {
+  font-family: Arial, sans-serif;
+  font-size: 0.95em;
+  font-weight: 700;
+}
+@media (max-width: 1200px) {
+  .page {
+    padding: 1rem;
+   }
+
+   .menu {
+    padding: 6rem;
+   }
+
+   .title {
+    font-size: clamp(4.5rem, 6vw, 35rem);
+   }
+   .title::after {
+  content: "";
+  width: 70%;
+  height: 2px;
+  display: inline-block;
+  text-decoration: underline;
+  background: #d5ae78;
+  inset: 0;
+  position: absolute;
+  top: calc(100% - 0.2rem);
+  left: 50%;
+  transform: translateX(-50%);
+}
+}
+
+  @media (max-width: 768px) {
+  .page {
+
+    padding: 0.2rem;
+  }
+
+  .title {
+    font-size: clamp(3rem, 6vw, 35rem);
+  }
+
+  .title::after {
+  content: "";
+  width: 70%;
+  height: 2px;
+  display: inline-block;
+  text-decoration: underline;
+  background: #d5ae78;
+  inset: 0;
+  position: absolute;
+  top: calc(100% - 0.2rem);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+  .menu {
+    min-height: 0;
+    padding: 4rem 2rem;
+    background-size: 100% 100%;
+  }
+
+  .header {
+    margin-bottom: 1.5rem;
+  }
+
+  .price {
+    font-size: 0.95rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.35rem;
+  }
+
+  .items {
+    gap: 0.7rem;
+  }
+
+  .item {
+    font-size: 0.9rem;
+  }
+}
+
+@media print {
+  .page {
+    padding: 0;
+    background: #fff;
+  }
+
+  .menu {
+    max-width: none;
+    min-height: 100vh;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

@@ -221,6 +221,12 @@
 	text-align: center;
 }
 
+.image iframe {
+	width: 100%;
+	height: 100vh;
+	border: none;
+}
+
 .weekday {
 	padding: 0.35rem 0;
 	color: #71675f;
