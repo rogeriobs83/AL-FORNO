@@ -1,23 +1,46 @@
 import type { FunctionalComponent } from "preact";
-import { useState } from "preact/hooks";
 import { Hero } from "./components/hero";
 import About from "./components/about";
 import { Contact } from "./components/contact";
 import { Times } from "./components/review";
 import Social from "./components/social";
 import styles from "./home.module.scss";
-import { Button } from "../../components/button/button";
 import Special from "./components/special";
-import { ReservationModal } from "../../components/reservation-modal/reservation-modal";
 import { ReservationForm } from "../../components/reservation/reservationForm";
+import { useState, useEffect, useCallback } from 'preact/hooks';
+import Popup from "../pop-up/popup";
 
 interface HomeProps {
   path?: string;
 }
 
+const PopupWithClose = Popup as unknown as FunctionalComponent<{
+  onClose: () => void;
+}>;
+
+const STORAGE_KEY = 'alforno:holiday-2026-seen';
+const SHOW_UNTIL = new Date('2027-01-05T00:00:00');
+
 export const Home: FunctionalComponent<HomeProps> = () => {
-  const [showPopup, setShowPopup] = useState(true);
-  const [reservationOpen, setReservationOpen] = useState(false);
+  const [showPopup, setShowPopup] = useState(false);
+
+  const checkPopup = useCallback(() => {
+    const seen = localStorage.getItem(STORAGE_KEY);
+    const now = new Date();
+    if (!seen && now < SHOW_UNTIL) {
+      setShowPopup(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    checkPopup();
+  }, [checkPopup]);
+
+  const handleClosePopup = () => {
+    localStorage.setItem(STORAGE_KEY, 'true');
+    setShowPopup(false);
+  };
+
   return (
     <>
       <div className={styles.home_container}>
@@ -29,46 +52,7 @@ export const Home: FunctionalComponent<HomeProps> = () => {
         <ReservationForm />
         <Social />
       </div>
-      {showPopup && (
-        <div className={styles.overlay}>
-          <div className={styles.popup}>
-            <div className={styles.popup_content}>
-              <h2>Christmas Menu</h2>
-              <h3>£49.95 per person</h3>
-              <p>
-                Christmas at Al Forno Sicilian Restaurant is a magical
-                experience that combines the warmth of Sicilian hospitality with
-                the festive spirit of the holiday season. As you step inside,
-                you are greeted by the rich aroma of traditional Sicilian
-                dishes, meticulously prepared with seasonal ingredients and
-                family recipes passed down through generations.
-              </p>
-              <Button href="/christmas-menu" className={styles.button}>View Menu</Button>
-            </div>
-            <button
-              type="button"
-              onClick={() => setShowPopup(false)}
-              className={styles.close_button}
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                height="24px"
-                width="24px"
-                fill="#e3e3e3"
-              >
-                <path d="M6.4,19L5,17.6L10.6,12L5,6.4L6.4,5L12,10.6L17.6,5L19,6.4L13.4,12L19,17.6L17.6,19L12,13.4L6.4,19Z" />
-              </svg>
-            </button>
-            <div className={styles.image}>
-              <img src="/Christmas(1).jpeg" alt="Christmas Menu" />
-            </div>
-          </div>
-        </div>
-      )}
-      {reservationOpen && (
-        <ReservationModal onClose={() => setReservationOpen(false)} />
-      )}
+      {showPopup && <PopupWithClose onClose={handleClosePopup} />}
     </>
   );
 };

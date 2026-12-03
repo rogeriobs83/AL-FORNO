@@ -11,11 +11,14 @@ import { PrivacyPolicy } from "./Documents/privacy-policy";
 import { CookieBanner } from "./pages/cookies/cookies";
 import { TermsAndConditions } from "./Documents/terms&condiction";
 import { ChristmasMenu } from "./pages/menu/christmas-menu";
+import Popup  from "./pages/pop-up/popup";
 
 /* const ChristmasMenuRoute = (_props: { path: string }) => <ChristmasMenu />; */
 const PrivacyPolicyRoute = (_props: { path: string }) => <PrivacyPolicy />;
+const PopupRoute = (_props: { path: string }) => <Popup />;
 const CookieBannerRoute = (_props: { path: string }) => <CookieBanner />;
 const TermsAndConditionsRoute = (_props: { path: string }) => <TermsAndConditions />;
+
 
 export function App() {
   return (
@@ -30,6 +33,7 @@ export function App() {
         <PrivacyPolicyRoute path="/privacy-policy" />
         <TermsAndConditionsRoute path="/terms-and-conditions" />
         <ChristmasMenu path="/christmas-menu" />
+        <PopupRoute path="/popup" />
       </Router>
         <CookieBannerRoute path="/cookie-banner" />
     </Layout>
